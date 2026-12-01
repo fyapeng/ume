@@ -148,7 +148,7 @@ def main():
             browser = playwright.chromium.launch(headless=True, executable_path=executable, args=['--no-sandbox'])
             run_checks(browser, f'http://127.0.0.1:{server.server_port}/', 'local')
             if args.live:
-                url = 'https://fyapeng.com/ume/?check=rocket-loader-fix-1'
+                url = 'https://ume.fyapeng.com/?check=rocket-loader-fix-1'
                 wait_for_release(url)
                 run_checks(browser, url, 'live')
                 run_checks(browser, url, 'live-without-rocket-loader', block_rocket=True)
