@@ -57,7 +57,7 @@ jobs:
                   super().__init__(); self.scripts=[]
               def handle_starttag(self, tag, attrs):
                   if tag == 'script': self.scripts.append(dict(attrs))
-          urls = ['https://ume.fyapeng.com/', 'https://ume.fyapeng.com/readings.js', 'https://ume.fyapeng.com/app.js']
+          urls = ['https://ume.sencium.org/', 'https://ume.sencium.org/readings.js', 'https://ume.sencium.org/app.js']
           def probe(url):
               try:
                   req=urllib.request.Request(url, headers={'User-Agent':'UME-site-check/1.0', 'Cache-Control':'no-cache'})
