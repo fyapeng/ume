@@ -3,35 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9f6">
-  <meta name="description" content="理解现代经济学：28周、59篇原文阅读清单。">
-  <meta name="ume-release" content="rocket-loader-fix-1">
-  <title>理解现代经济学 · 阅读清单</title>
-  <link rel="stylesheet" href="styles.css?v=1262bad8">
+  <meta name="theme-color" content="#FAF9F5">
+  <meta name="description" content="理解现代经济学：经典原典精读、制度思想史与现代微观/宏观演进脉络。">
+  <meta name="ume-release" content="sencium-editorial-1">
+  <title>申椿 · 理解现代经济学</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261202">
   <!-- Both scripts must bypass Rocket Loader, including the data dependency. -->
   <script data-cfasync="false" src="readings.js?v=9008ecb1" defer></script>
   <script data-cfasync="false" src="app.js?v=9ea924c3" defer></script>
 </head>
 <body>
   <a class="skip" href="#readings">跳到阅读清单</a>
+  <header class="sencium-bar">
+    <div class="sencium-bar__inner">
+      <a class="sencium-brand" href="https://ume.sencium.org/">
+        <span class="sencium-logo" aria-hidden="true">椿</span>
+        <span>申椿 · 理解现代经济学</span>
+      </a>
+      <nav class="sencium-nav" aria-label="申椿网页群切换">
+        <a href="https://sencium.org/">主站</a>
+        <a href="https://sheng.sencium.org/">生</a>
+        <a href="https://lao.sencium.org/">老</a>
+        <a href="https://bing.sencium.org/">病</a>
+        <a href="https://si.sencium.org/">死</a>
+        <a href="https://senecon.sencium.org/">学堂</a>
+        <a href="https://methods.sencium.org/">方法</a>
+      </nav>
+      <a class="sencium-back" href="https://sencium.org/">← 返回主站</a>
+    </div>
+  </header>
+
   <div class="page">
-    <header>
-      <div class="topline"><span class="wordmark">UME <span>/</span> READING LIST</span><a href="https://github.com/fyapeng/ume" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
-      <div class="heading"><div><h1>理解现代经济学</h1><p class="subtitle">28周 <span>·</span> 42篇主读 <span>·</span> 17篇伴读</p></div><button type="button" id="continue" class="primary">继续阅读 <span aria-hidden="true">↓</span></button></div>
+    <header class="hero-header">
+      <div class="eyebrow">UNDERSTANDING MODERN ECONOMICS · 原典精读</div>
+      <div class="heading">
+        <div>
+          <h1>理解现代经济学</h1>
+          <p class="subtitle">从亚当·斯密、科斯、萨缪尔森到当代微观与计量演进的原典精读序列</p>
+        </div>
+        <button type="button" id="continue" class="primary">继续阅读 <span aria-hidden="true">↓</span></button>
+      </div>
       <section class="progress-section" aria-label="阅读进度">
-        <div class="progress-meta"><p>已读 <strong id="completed-count">0</strong><span class="muted"> / 59 篇</span></p><p id="weeks-count" class="muted">完成 0 / 28 周</p></div>
+        <div class="progress-meta">
+          <p>已读 <strong id="completed-count">0</strong><span class="muted"> 篇</span></p>
+          <p id="weeks-count" class="muted">进度同步保存在本地</p>
+        </div>
         <progress id="total-progress" value="0" max="59" aria-label="已读篇数">0 / 59</progress>
       </section>
     </header>
+
     <section class="toolbar" aria-label="筛选阅读清单">
-      <div class="searchbox"><span class="search-icon" aria-hidden="true"></span><label class="sr-only" for="search">搜索作者、标题或编号</label><input id="search" type="search" placeholder="搜索作者、标题或编号" autocomplete="off" spellcheck="false"></div>
-      <div class="filter-row"><div class="tabs" role="group" aria-label="阅读状态"><button type="button" class="active" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="unread" aria-pressed="false">未读</button><button type="button" data-filter="read" aria-pressed="false">已读</button></div><label class="sr-only" for="week-select">选择周次</label><select id="week-select"><option value="all">全部周次</option></select></div>
+      <div class="searchbox"><span class="search-icon" aria-hidden="true"></span><label class="sr-only" for="search">搜索作者、标题或主题</label><input id="search" type="search" placeholder="搜索作者、英文原题或中文标题..." autocomplete="off" spellcheck="false"></div>
+      <div class="filter-row"><div class="tabs" role="group" aria-label="阅读状态"><button type="button" class="active" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="unread" aria-pressed="false">未读</button><button type="button" data-filter="read" aria-pressed="false">已读</button></div><label class="sr-only" for="week-select">选择单元</label><select id="week-select"><option value="all">全部单元</option></select></div>
     </section>
+
     <main id="readings" tabindex="-1"><p class="muted" role="status">正在加载阅读清单；如长时间未显示，请刷新页面。</p><noscript><p>请启用JavaScript以显示阅读清单和保存勾选进度。</p></noscript></main>
     <p id="empty" class="empty" hidden>没有符合条件的材料。<button type="button" id="clear-filters">清除筛选</button></p>
+
     <footer>
-      <div class="footer-top"><p id="storage-note">进度仅保存在此浏览器，换设备请导出、导入。</p><div class="backup-actions"><button type="button" id="export">导出进度</button><button type="button" id="import">导入进度</button><input type="file" id="import-file" accept="application/json,.json" hidden></div></div>
-      <div class="footer-bottom"><p>PDF为外部原文链接；“原文页”提供阅读或下载入口，部分来源可能需要机构访问。</p><a href="#">回到顶部 ↑</a></div>
+      <div class="footer-top"><p id="storage-note">阅读记录仅保存在当前浏览器，换设备可通过右侧导出/导入备份。</p><div class="backup-actions"><button type="button" id="export">导出进度</button><button type="button" id="import">导入进度</button><input type="file" id="import-file" accept="application/json,.json" hidden></div></div>
+      <div class="footer-bottom"><p>申椿 · 理解现代经济学（ume.sencium.org） · PDF 与原文页指向原始出版文献。</p><a href="#">回到顶部 ↑</a></div>
     </footer>
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
   </div>
