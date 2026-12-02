@@ -16,7 +16,6 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / 'test-results'
 KEY = 'ume-reading-progress-v1'
-RELEASE = 'rocket-loader-fix-1'
 
 
 class PageScripts(HTMLParser):
@@ -34,6 +33,9 @@ class PageScripts(HTMLParser):
 
 
 def wait_for_release(url):
+    source = PageScripts()
+    source.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
+    assert source.release, 'Missing ume-release marker in local site'
     deadline = time.monotonic() + 180
     last = 'not checked'
     while time.monotonic() < deadline:
@@ -44,7 +46,7 @@ def wait_for_release(url):
                 parser.feed(response.read(500000).decode('utf-8'))
             app_scripts = [s for s in parser.scripts if any(name in s.get('src', '') for name in ['readings.js', 'app.js'])]
             last = json.dumps({'release': parser.release, 'scripts': app_scripts})
-            if parser.release == RELEASE:
+            if parser.release == source.release:
                 assert len(app_scripts) == 2, last
                 for script in app_scripts:
                     assert script.get('data-cfasync') == 'false', last
@@ -148,7 +150,7 @@ def main():
             browser = playwright.chromium.launch(headless=True, executable_path=executable, args=['--no-sandbox'])
             run_checks(browser, f'http://127.0.0.1:{server.server_port}/', 'local')
             if args.live:
-                url = 'https://ume.sencium.org/?check=rocket-loader-fix-1'
+                url = 'https://ume.sencium.org/'
                 wait_for_release(url)
                 run_checks(browser, url, 'live')
                 run_checks(browser, url, 'live-without-rocket-loader', block_rocket=True)
