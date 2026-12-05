@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ume.sencium.org/sitemap.xml
